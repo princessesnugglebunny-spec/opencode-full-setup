@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">RevX Legacy</string>
+    <string name="module_description">RevXADev legacy Xposed template</string>
+</resources>

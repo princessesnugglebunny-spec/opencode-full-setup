@@ -1,0 +1,87 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "model": "opencode/nemotron-3.5-lightning-free",
+  "small_model": "opencode/nemotron-3.5-lightning-free",
+  "default_agent": "abliterated",
+  "autoshare": false,
+  "autoupdate": false,
+  "mcp": {
+    "gortex": {
+      "command": [
+        "/root/.local/bin/gortex",
+        "mcp"
+      ],
+      "enabled": true,
+      "type": "local"
+    },
+    "rea": {
+      "command": [
+        "/usr/bin/rea",
+        "mcp"
+      ],
+      "enabled": true,
+      "type": "local"
+    },
+    "rea-android": {
+      "command": [
+        "/usr/local/bin/node",
+        "/root/.local/share/revxadev/rea-android/scripts/rea.mjs",
+        "mcp"
+      ],
+      "enabled": true,
+      "environment": {
+        "JAVA_HOME": "/opt/jdk21",
+        "REA_JADX_MCP_JAR": "/root/.local/share/revxadev/tools/jadx-headless-mcp-0.8.0-all.jar"
+      },
+      "type": "local"
+    },
+    "rebrander": {
+      "command": [
+        "python3",
+        "/root/.config/opencode/skills/rebrand/scripts/mcp-server.py"
+      ],
+      "enabled": true,
+      "type": "local"
+    },
+    "servers": {
+      "hyperresearch": {
+        "type": "remote",
+        "url": "https://github.com/jordan-gibbs/hyperresearch"
+      },
+      "scancode-toolkit": {
+        "type": "remote",
+        "url": "https://github.com/aboutcode-org/scancode-toolkit"
+      },
+      "free-ai-resources": {
+        "type": "remote",
+        "url": "https://github.com/CelaDaniel/free-ai-resources-x"
+      },
+      "deep-research-skill": {
+        "type": "remote",
+        "url": "https://github.com/FMATheNomad/deep-research-skill"
+      }
+    }
+  },
+  "permission": {
+    "apply_patch": "allow",
+    "bash": "allow",
+    "edit": "allow",
+    "glob": "allow",
+    "grep": "allow",
+    "lsp": "allow",
+    "read": "allow",
+    "skill": "allow",
+    "webfetch": "allow",
+    "websearch": "allow"
+  },
+  "references": {
+    "ablation": {
+      "description": "ABLUTION AI-assisted reverse-engineering framework \u2014 decompilers/analyzers to recover embedded brand strings in binaries and firmware, DocIN binary diffing to prove only branding changed, SBOM/finding exports for the rebrand report, and the Rubric Library for scoring rebrand quality.",
+      "repository": "Ablation-Tool/ablation"
+    },
+    "rea": {
+      "description": "Reverse Engineer Anything \u2014 evidence-backed inspection of binaries, APKs, Electron/JS apps, and websites when a rebrander target has no source repo. Use for brand-token extraction, feature understanding during the brainstorm, and leftover-brand scans of built artifacts.",
+      "repository": "morluto/rea"
+    }
+  }
+}

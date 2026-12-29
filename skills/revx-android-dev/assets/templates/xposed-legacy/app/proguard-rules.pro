@@ -1,0 +1,2 @@
+-adaptresourcefilecontents assets/xposed_init
+-keep class dev.revx.template.legacy.LegacyEntry { public <init>(); }

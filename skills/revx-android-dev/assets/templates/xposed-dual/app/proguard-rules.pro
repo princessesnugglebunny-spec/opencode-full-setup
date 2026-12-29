@@ -1,0 +1,5 @@
+-dontwarn io.github.libxposed.annotation.**
+-adaptresourcefilecontents META-INF/xposed/java_init.list
+-adaptresourcefilecontents assets/xposed_init
+-keep,allowoptimization,allowobfuscation public class * extends io.github.libxposed.api.XposedModule { public <init>(); }
+-keep class dev.revx.template.dual.LegacyEntry { public <init>(); }
