@@ -25,6 +25,10 @@ All skills from this setup, including:
 - `godfather` (relay/guard scripts)
 - `rebrand` (rebranding toolkit + vendored replica UI fidelity engine)
 
+## For OpenCode / coding agents (make install succeed)
+
+If you are an AI coding agent installing this repo for a user, read and follow [`AGENTS.md`](./AGENTS.md). It contains explicit instructions to keep going through missing dependencies, fix machine-specific paths, disable broken optional MCPs safely, and verify success criteria.
+
 ## Install
 
 ```bash
@@ -70,5 +74,6 @@ These are external binaries/tools used by configured MCP servers or workflows. I
 
 ## Notes
 - This repo intentionally excludes sovereign-agent framework content.
-- Review `config/opencode.json` paths before using on a different machine; several MCP commands use absolute paths from the original environment.
+- `config/opencode.json` contains machine-specific absolute paths from the original environment. The installer auto-fixes known paths and disables optional MCPs whose binaries/scripts are missing; review `~/.config/opencode/opencode.json` after install.
+- The installer is best-effort and idempotent: rerun it after installing missing tools.
 - After install, restart OpenCode / reload config.
